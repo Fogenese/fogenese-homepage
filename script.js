@@ -666,10 +666,7 @@ function calcInflFg(word,toi) {
   let inflect = {};
   if (inflects[toi]) {
     inflect = inflects[toi];
-  } else {
-    table.style.display = 'none';
-    return;
-  }
+  } else return;
 
   const table = document.createElement('table');
   table.classList.add('inflectionTable');
