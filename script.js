@@ -31,9 +31,11 @@ const dichead = {
   fg: '穂語辞書',
   yj: '裕語辞書',
   kl: '嘉語辞書',
+  fc: 'フェルヒャ語辞書',
   sb: '澄語辞書',
   pp: '唇語辞書',
   cq: '楪語辞書',
+  xk: 'シャクフィス語辞書',
   fb: '发語辞書',
   zl: '津語辞書'
 }
@@ -65,6 +67,7 @@ const pronFuncs = {
   sb: calcPronSb,
   pp: calcPronPp,
   cq: calcPronCq,
+  xk: calcPronXk,
   fb: calcPronFb,
   zl: calcPronZl
 }
@@ -76,6 +79,7 @@ const inflFuncs = {
   sb: dummy,
   pp: dummy,
   cq: dummy,
+  xk: dummy,
   fb: calcInflFb,
   zl: dummy
 }
@@ -90,7 +94,7 @@ const revFuncs = {
   zl: dummy
 }
 const klFonts = {
-  kl:'a',cq:'a',zl:'a'
+  kl:'a',cq:'a',xk:'a',zl:'a'
 }
 function dummy() {return [];}
 const langSelector = document.getElementById('langSelector');
@@ -507,6 +511,20 @@ function calcPronCq (word) {
     }
   }
   return `[${phonetic}]`
+}
+function calcPronXk(word) {
+  const map1 = {
+    a:'a',ā:'aː',b:'b',c:'τ',d:'d',e:'e',f:'f',i:'i',ī:'iː',k:'k',n:'n',p:'p',r:'r',s:'s',t:'t',x:'ʃ',u:'u',ū:'uː',y:'y',z:'z'
+  }
+  let phoneme = '';
+  for (let i = 0; i < word.length; i++) {
+    phoneme += map1[word[i]];
+  }
+  let phonetic = '';
+  for (let i = 0; i < word.length; i++) {
+    phonetic += map1[word[i]];
+  }
+  return `/${phoneme}/ [${phonetic}]`
 }
 function calcPronFb(word) {
   const map1 = {
@@ -1406,7 +1424,7 @@ function loadDic() {
         if (query.startsWith('#')) {
           filtered = data.filter(item => 'tag' in item && item.tag.includes(query.slice(1)));
         } else if (query.startsWith('@')) {
-          filtered = data.filter(item => 'qualis' in item && item.qualis.includes(query.slice(1)));
+          filtered = data.filter(item => 'qualis' in item && estmPos(item.qualis).qualis[0].includes(query.slice(1)));
         } else if (query.startsWith('¥')) {
           filtered = data.filter(item => 'origin' in item && item.origin.includes(query.slice(1)));
         } else {
