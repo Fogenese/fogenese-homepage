@@ -514,7 +514,10 @@ function calcPronCq (word) {
 }
 function calcPronXk(word) {
   const map1 = {
-    a:'a',ā:'aː',b:'b',c:'τ',d:'d',e:'e',f:'f',i:'i',ī:'iː',k:'k',n:'n',p:'p',r:'r',s:'s',t:'t',x:'ʃ',u:'u',ū:'uː',y:'y',z:'z'
+    a:'a',b:'b',c:'τ',d:'d',e:'e',f:'f',i:'i',k:'k',n:'n',p:'p',r:'r',s:'s',t:'t',x:'σ',u:'u',z:'z'
+  }
+  const map2 = {
+    τ:'t͡ʃ',σ:'ʃ'
   }
   let phoneme = '';
   for (let i = 0; i < word.length; i++) {
@@ -522,7 +525,8 @@ function calcPronXk(word) {
   }
   let phonetic = '';
   for (let i = 0; i < word.length; i++) {
-    phonetic += map1[word[i]];
+    if (map2[word[i]]) phonetic += map2[word[i]];
+    else phonetic += map1[word[i]];
   }
   return `/${phoneme}/ [${phonetic}]`
 }
