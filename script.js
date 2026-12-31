@@ -1399,7 +1399,7 @@ function calcCharFreq () {
   });
 }
 function loadDic() {
-  return fetch(`dic_${lang}.json`)
+  return fetch(`dics/dic_${lang}.json`)
   .then(res => res.json())
   .then(data => {
     window.dicData = data;
